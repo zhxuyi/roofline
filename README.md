@@ -1,4 +1,4 @@
-# Roofline: An Insightful Visual Performance Model for Floating-Poperational intensitynt Programs and Multicore Architectures
+# Roofline: An Insightful Visual Performance Model
 作者：Samuel Williams, Andrew Waterman, David Patterson
 
 主题：本文提出了一个简单、可视化的性能模型，用来判断浮点程序在多核架构上的性能瓶颈到底来自计算能力不足还是来自内存带宽不足。
