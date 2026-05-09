@@ -1,5 +1,4 @@
 # Roofline: An Insightful Visual Performance Model
-作者：Samuel Williams, Andrew Waterman, David Patterson
 
 主题：本文提出了一个简单、可视化的性能模型，用来判断浮点程序在多核架构上的性能瓶颈到底来自计算能力不足还是来自内存带宽不足。
 
@@ -169,6 +168,14 @@ Roofline 通过三个层次解决性能分析问题。
 ![alt text](image-9.png)
 
 作者这样选，是为了覆盖不同体系结构特征。Xeon 代表传统复杂核心但内存系统受前端总线限制；Opteron X4 代表片上内存控制器；T2+ 代表多线程高带宽设计；Cell 代表显式 local store 和 DMA 的异构设计。
+
+Xeon 通过前端总线将北桥芯片与内存控制器连接起来，并且这个总线还要承载缓存一致性流量，可能消耗一半总线带宽。Intel 的 snoop filter 可以减少不必要的一致性流量，如果工作集足够小，snoop filter 可以使提供的内存带宽近乎翻倍.所以 Xeon 的问题是：计算峰值很高,但有效内存带宽偏低,导致 ridge point 很靠右,低OI kernel很难跑满.
+
+Opteron X4 有片上内存控制器，有自己的 DDR2 DRAM 路径，并且 coherency 路径和内存路径分开。因此它的内存带宽更高，ridge point 也更靠左一些。
+
+Cell 的特殊之处是使用 local store 和 DMA，而不是传统 cache。DMA 在这里类似显式软件预取，可以更好地重叠数据搬运和计算。因此 Cell 的内存带宽 ceiling 也比较高，ridge point 也比较靠左。
+
+T2+ 不具备融合的乘法加法运算功能，也无法同时执行乘法和加法操作，因此没有必要区分SpMV 加乘的自然平衡和其他内核的加乘不平衡这两种上限情况。它的峰值计算性能不高,但内存带宽很高；
 
 ### 8.2 实验 kernel：四个 Seven Dwarfs 代表
 
